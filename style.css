@@ -1,0 +1,497 @@
+:root {
+    --teams-purple: #6264A7;
+    --teams-purple-dark: #464775;
+    --teams-bg-gray: #F5F5F5;
+    --teams-rail-bg: #EBEBEB;
+    --teams-border: #E1DFDD;
+    --text-primary: #252423;
+    --text-secondary: #605E5C;
+    --hover-bg: #F0F0F0;
+    --message-bg-user: #E8EBFA;
+    /* Very light purple/blue */
+    --message-bg-bot: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body,
+html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: white;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Header */
+.teams-header {
+    height: 48px;
+    background-color: var(--teams-purple-dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-bar {
+    background-color: rgba(255, 255, 255, 0.5);
+    /* Semi-transparent */
+    border-radius: 4px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    width: 600px;
+    max-width: 100%;
+    gap: 8px;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: white;
+    width: 100%;
+    outline: none;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.search-bar i {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.profile-avatar {
+    width: 32px;
+    height: 32px;
+    background-color: #D13438;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Main Body */
+.main-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Activity Rail */
+.activity-rail {
+    width: 68px;
+    background-color: var(--teams-rail-bg);
+    display: flex;
+    flex-direction: column;
+    padding-top: 16px;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.rail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    gap: 4px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.rail-item:hover {
+    color: var(--teams-purple);
+}
+
+.rail-item.active {
+    color: var(--teams-purple);
+    border-left: 2px solid var(--teams-purple);
+}
+
+.rail-item i {
+    font-size: 20px;
+}
+
+/* Chat List Pane */
+.chat-list-pane {
+    width: 290px;
+    background-color: var(--teams-bg-gray);
+    border-right: 1px solid var(--teams-border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.pane-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid transparent;
+    /* Placeholder */
+}
+
+.pane-actions {
+    display: flex;
+    gap: 16px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.chat-item {
+    padding: 12px 20px;
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+}
+
+.chat-item:hover {
+    background-color: var(--hover-bg);
+}
+
+.chat-item.active {
+    background-color: white;
+}
+
+.avatar-container {
+    position: relative;
+    width: 38px;
+    height: 38px;
+}
+
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    /* Changed to white for icon visibility */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    overflow: hidden;
+    /* Ensure image stays round */
+}
+
+.avatar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.status-indicator.available {
+    background-color: #92C353;
+}
+
+.chat-item-details {
+    flex: 1;
+    overflow: hidden;
+}
+
+.chat-item-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.chat-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.chat-time {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.chat-item-bottom {
+    display: flex;
+}
+
+.last-message {
+    color: var(--text-secondary);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Chat Area */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+}
+
+.chat-header {
+    height: 60px;
+    border-bottom: 1px solid var(--teams-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+}
+
+.header-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-user-info .avatar-image {
+    width: 32px;
+    height: 32px;
+}
+
+.header-name {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.header-tabs {
+    margin-left: 24px;
+    display: flex;
+    gap: 16px;
+    padding-top: 4px;
+}
+
+.tab {
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding-bottom: 14px;
+    border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+    color: var(--teams-purple);
+    font-weight: 600;
+    border-bottom-color: var(--teams-purple);
+}
+
+.header-actions {
+    color: var(--teams-purple);
+    font-size: 16px;
+    display: flex;
+    gap: 16px;
+}
+
+/* Message List */
+.message-list-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #FFFFFF;
+}
+
+.message-group {
+    display: flex;
+    gap: 10px;
+    max-width: 80%;
+}
+
+.message-group.bot {
+    align-self: flex-start;
+}
+
+.message-group.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-group .message-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    /* Changed to white for icon visibility */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.message-group .message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message-group.user .message-avatar {
+    background-color: #D13438;
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.message-sender-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.message-group.user .message-sender-name {
+    text-align: right;
+}
+
+.message-timestamp {
+    font-size: 10px;
+    color: #888;
+    margin-left: 8px;
+}
+
+.message-bubble {
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    border: 1px solid transparent;
+}
+
+.message-group.bot .message-bubble {
+    background-color: var(--teams-bg-gray);
+    color: var(--text-primary);
+}
+
+.message-group.user .message-bubble {
+    background-color: var(--message-bg-user);
+    color: var(--text-primary);
+}
+
+.chat-option-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 12px;
+    margin-top: 8px;
+    background-color: white;
+    border: 1px solid var(--teams-border);
+    border-radius: 4px;
+    color: var(--teams-purple);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-option-button:hover {
+    background-color: #EFEFEF;
+}
+
+
+/* Compose Area */
+.compose-area-container {
+    padding: 20px 24px;
+    padding-top: 0;
+}
+
+.compose-box {
+    border: 1px solid var(--teams-border);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+}
+
+.compose-box:focus-within {
+    border-color: var(--teams-purple);
+    box-shadow: 0 0 0 1px var(--teams-purple);
+}
+
+.compose-toolbar-top {
+    padding: 8px 12px;
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid transparent;
+    color: var(--text-secondary);
+}
+
+.compose-box input {
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+    width: 100%;
+}
+
+.compose-toolbar-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+}
+
+.tools-left {
+    display: flex;
+    gap: 16px;
+    color: var(--text-secondary);
+}
+
+.send-button {
+    color: var(--text-secondary);
+    /* Disabled look initially */
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.2s;
+}
+
+.send-button:hover {
+    color: var(--teams-purple);
+}

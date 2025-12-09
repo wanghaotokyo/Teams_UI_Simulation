@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Teams シミュレーション</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using a CDN for icons (FontAwesome is a good approximation for standard icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Application Header -->
+        <header class="teams-header">
+            <div class="header-left">
+                <i class="fa-solid fa-th" class="app-launcher"></i>
+                <span class="brand-name">Microsoft Teams シミュレーション</span>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="profile-avatar">HW</div>
+            </div>
+        </header>
+
+        <div class="main-body">
+            <!-- Left Rail (Navigation) -->
+            <nav class="activity-rail">
+                <div class="rail-item">
+                    <i class="fa-regular fa-bell"></i>
+                    <span>Activity</span>
+                </div>
+                <div class="rail-item active">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <span>Chat</span>
+                </div>
+                <div class="rail-item">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>Teams</span>
+                </div>
+                <div class="rail-item">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>Calendar</span>
+                </div>
+                <div class="rail-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Calls</span>
+                </div>
+            </nav>
+
+            <!-- List Pane (Chat List) -->
+            <aside class="chat-list-pane">
+                <div class="pane-header">
+                    <h2>Chat</h2>
+                    <div class="pane-actions">
+                        <i class="fa-solid fa-filter"></i>
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </div>
+                </div>
+                <div class="chat-list">
+                    <div class="chat-item active">
+                        <div class="avatar-container">
+                            <div class="avatar-image">
+                                <img src="watsonx.png" alt="watsonx">
+                            </div>
+                            <span class="status-indicator available"></span>
+                        </div>
+                        <div class="chat-item-details">
+                            <div class="chat-item-top">
+                                <span class="chat-name">watsonx</span>
+                                <span class="chat-time">Just now</span>
+                            </div>
+                            <div class="chat-item-bottom">
+                                <span class="last-message">Hello</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Placeholder other chats -->
+                    <div class="chat-item">
+                        <div class="avatar-container">
+                            <div class="avatar-image" style="background-color: #D13438;">JI</div>
+                        </div>
+                        <div class="chat-item-details">
+                            <div class="chat-item-top">
+                                <span class="chat-name">JUNICHI IWASAKI</span>
+                                <span class="chat-time">Yesterday</span>
+                            </div>
+                            <div class="chat-item-bottom">
+                                <span class="last-message">See you later</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="avatar-container">
+                            <div class="avatar-image" style="background-color: #0078D4;">MN</div>
+                        </div>
+                        <div class="chat-item-details">
+                            <div class="chat-item-top">
+                                <span class="chat-name">Mitsuhiro Nakayama</span>
+                                <span class="chat-time">Tue</span>
+                            </div>
+                            <div class="chat-item-bottom">
+                                <span class="last-message">Meeting at 3?</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Chat Area -->
+            <main class="chat-area">
+                <header class="chat-header">
+                    <div class="header-user-info">
+                        <div class="avatar-image">
+                            <img src="watsonx.png" alt="watsonx">
+                        </div>
+                        <span class="header-name">watsonx</span>
+
+                        <div class="header-tabs">
+                            <span class="tab active">Chat</span>
+                            <span class="tab">Files</span>
+                            <span class="tab">Organization</span>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <i class="fa-solid fa-phone"></i>
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                </header>
+
+                <div class="message-list-container" id="messageList">
+                    <!-- Messages will be added dynamically -->
+                </div>
+
+                <div class="compose-area-container">
+                    <div class="compose-box">
+                        <div class="compose-toolbar-top">
+                            <i class="fa-solid fa-bold"></i>
+                            <i class="fa-solid fa-italic"></i>
+                            <i class="fa-solid fa-underline"></i>
+                        </div>
+                        <input type="text" id="messageInput" placeholder="Type a new message" autocomplete="off">
+                        <div class="compose-toolbar-bottom">
+                            <div class="tools-left">
+                                <i class="fa-solid fa-font"></i>
+                                <i class="fa-solid fa-paperclip"></i>
+                                <i class="fa-regular fa-face-smile"></i>
+                            </div>
+                            <div class="tools-right">
+                                <button id="sendButton" class="send-button">
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
